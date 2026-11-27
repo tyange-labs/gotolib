@@ -25,7 +25,7 @@ bun install
 bun run dev            # http://localhost:5173
 ```
 
-`@tyange-labs/design-system`은 `git.tyange.com`에서 받아 오므로 해당 저장소에 접근할 수 있어야 한다.
+`@tyange-labs/design-system`은 GitHub 공개 저장소(`tyange-labs/design-system`)에서 받아 온다.
 
 ### 환경 변수 (`.env`, git에 올리지 않음)
 
