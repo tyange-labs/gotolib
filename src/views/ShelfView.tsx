@@ -15,6 +15,7 @@ import { buildClassTabs } from '../lib/kdc'
 import { shelfHomeRequests } from '../lib/shelfNav'
 import { tourStep } from '../lib/tour'
 import type { Book } from '../types/book'
+import { prefersReducedMotion, smoothScrollTo } from '../ux/core/motion'
 
 const PAGE_SIZE = 20
 /** 분류 필터는 책이 이만큼 쌓였을 때부터 보인다(적을 땐 검색으로 충분하고 칸만 차지한다). */
@@ -58,7 +59,7 @@ export function ShelfView(props: Props) {
       shelfHomeRequests,
       () => {
         setPage(1)
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        smoothScrollTo(0)
       },
       { defer: true },
     ),
@@ -133,7 +134,7 @@ export function ShelfView(props: Props) {
 
   const goToPage = (next: number) => {
     setPage(next)
-    top?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    top?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
   }
 
   return (

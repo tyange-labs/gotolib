@@ -201,7 +201,7 @@ export function Tour() {
                   건너뛰기
                 </button>
                 <button
-                  class="primary-button"
+                  class="primary-button tl-press"
                   ref={nextButton}
                   onClick={() => nextTourStep()}
                 >

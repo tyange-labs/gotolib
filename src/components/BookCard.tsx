@@ -144,7 +144,7 @@ export function BookCard(props: Props) {
               .join(' · ')}
             <Show when={props.book.isbn13 && pageCount.isPending}>
               <span
-                class="skeleton book-card__pages-skeleton"
+                class="tl-skeleton book-card__pages-skeleton"
                 role="status"
                 aria-label="쪽수 불러오는 중"
               />
@@ -173,7 +173,7 @@ export function BookCard(props: Props) {
               when={props.book.owned}
               fallback={
                 <button
-                  class="icon-button"
+                  class="icon-button tl-press"
                   onClick={() => void toggleOwned()}
                   aria-pressed={false}
                   aria-label="내 서재에 있는 책"
@@ -185,7 +185,7 @@ export function BookCard(props: Props) {
             >
               <DropdownMenu placement="bottom-end" gutter={4}>
                 <DropdownMenu.Trigger
-                  class="icon-button"
+                  class="icon-button tl-press"
                   aria-label={`${props.book.title} 읽기 상태 바꾸기 (지금: ${READ_LABEL[readState()]})`}
                   title="읽기 상태"
                 >
@@ -225,7 +225,7 @@ export function BookCard(props: Props) {
             {/* 가진 책은 빌릴 필요가 없어서 찜(빌려보고 싶은 책) 버튼을 감춘다 */}
             <Show when={!props.book.owned}>
               <button
-                class="icon-button"
+                class="icon-button tl-press"
                 onClick={() => void watch()}
                 disabled={watchDisabled() || flying()}
                 aria-label="찜 목록에 추가"
@@ -239,7 +239,7 @@ export function BookCard(props: Props) {
               </button>
             </Show>
             <button
-              class="icon-button"
+              class="icon-button tl-press"
               onClick={() => setConfirming(true)}
               aria-label={`${props.book.title} 삭제`}
             >

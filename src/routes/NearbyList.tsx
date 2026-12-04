@@ -83,7 +83,7 @@ export function NearbyList() {
             <p class="message">
               도서관 목록은 크기가 커서 직접 불러올 때만 받아요.
             </p>
-            <button class="primary-button" onClick={load}>
+            <button class="primary-button tl-press" onClick={load}>
               도서관 불러오기
             </button>
           </div>

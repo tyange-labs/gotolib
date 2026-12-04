@@ -1,5 +1,6 @@
 import { Search, X } from 'lucide-solid'
 import { Show } from 'solid-js'
+import { pressReact } from '../ux/core/press'
 
 interface Props {
   value: string
@@ -14,6 +15,9 @@ interface Props {
 }
 
 export function SearchBar(props: Props) {
+  // eslint-disable-next-line solid/reactivity -- props는 누르는 순간에 읽는다(이벤트 핸들러로만 쓰인다).
+  const submit = pressReact(() => props.onSubmit?.())
+
   return (
     <form
       class="searchbar"
@@ -45,7 +49,15 @@ export function SearchBar(props: Props) {
         </button>
       </Show>
       <Show when={props.submitLabel}>
-        <button type="submit" class="text-button text-button--strong" disabled={!props.value.trim()}>
+        {/* 한글 조합 중에 누르면 첫 누름이 조합 확정에 쓰여 click이 오지 않는다 → pointerup에서 처리한다(ux/core/press).
+            submit 버튼이 아니어도 입력칸이 하나뿐이라 엔터는 그대로 폼을 제출한다. */}
+        <button
+          type="button"
+          class="text-button text-button--strong"
+          disabled={!props.value.trim()}
+          onPointerUp={submit.onPointerUp}
+          onClick={submit.onClick}
+        >
           {props.submitLabel}
         </button>
       </Show>

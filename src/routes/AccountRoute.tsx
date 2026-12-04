@@ -92,7 +92,7 @@ function SignedOut() {
       >
         <div class="account__actions">
           <button
-            class="primary-button"
+            class="primary-button tl-press"
             disabled={busy()}
             onClick={() => run(loginWithPasskey)}
           >
