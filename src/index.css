@@ -1,5 +1,6 @@
 @import "@tyange-labs/design-system/tokens.css";
 @import "@tyange-labs/design-system/dark-auto.css";
+@import "@tyange-labs/design-system/motion.css";
 @import "@tyange-labs/design-system/base.css";
 
 :root {
@@ -23,18 +24,14 @@ a {
   text-decoration: none;
 }
 
-/* 버튼은 기본적으로 글자일 뿐이다. 모양은 필요한 곳에서만 준다. */
+/* 버튼은 기본적으로 글자일 뿐이다. 모양은 필요한 곳에서만 준다.
+   커서(누를 수 있으면 손가락, 비활성은 not-allowed)는 디자인 시스템 base.css가 정한다. */
 button {
   padding: 0;
   border: none;
   background: none;
   color: inherit;
   font: inherit;
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: not-allowed;
 }
 
 input,

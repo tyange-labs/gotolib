@@ -22,7 +22,7 @@
     "@tanstack/query-async-storage-persister": "^5.104.0",
     "@tanstack/solid-query": "^5.104.0",
     "@tanstack/solid-query-persist-client": "^5.104.0",
-    "@tyange-labs/design-system": "github:tyange-labs/design-system#16d0aa97b144e2c072347c4bee5df00c0bbba4c7",
+    "@tyange-labs/design-system": "github:tyange-labs/design-system#c311be82482ddf2f04a13a8319216ea86b664bba",
     "idb": "^8.0.3",
     "lucide-solid": "^1.38.0",
     "solid-js": "^1.9.15",

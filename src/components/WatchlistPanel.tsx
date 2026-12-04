@@ -169,7 +169,7 @@ function WatchRow(props: { book: Book; status?: BookStatus }) {
           {(status) => <StatusLabel status={status()} />}
         </Show>
         <button
-          class="icon-button"
+          class="icon-button tl-press"
           onClick={() => void own()}
           disabled={leaving()}
           aria-label={`${props.book.title} 샀어요(내 서재로)`}
@@ -178,7 +178,7 @@ function WatchRow(props: { book: Book; status?: BookStatus }) {
           <ShelfIcon size={14} />
         </button>
         <button
-          class="icon-button"
+          class="icon-button tl-press"
           onClick={() => void unwatch()}
           disabled={leaving()}
           aria-label={`${props.book.title} 찜 해제`}

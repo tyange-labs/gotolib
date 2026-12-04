@@ -145,51 +145,54 @@ function HoldingItem(props: { entry: FavHolding; isbn13?: string }) {
               </span>
             </button>
           </Show>
-          <Show when={!held() || infoOpen()}>
-            <dl class="holdings__meta">
-              <Show when={library().operatingTime}>
-                <div>
-                  <dt>운영</dt>
-                  <dd>{library().operatingTime}</dd>
-                </div>
-              </Show>
-              <Show when={library().closed}>
-                <div>
-                  <dt>휴관</dt>
-                  <dd>{library().closed}</dd>
-                </div>
-              </Show>
-              <Show when={tel()}>
-                {(href) => (
-                  <div>
-                    <dt>전화</dt>
-                    <dd>
-                      <a href={href()}>{library().tel}</a>
-                    </dd>
-                  </div>
-                )}
-              </Show>
-            </dl>
-            <p class="holdings__links">
-              <Show when={homepage()}>
-                {(href) => (
-                  <a href={href()} target="_blank" rel="noopener noreferrer">
-                    홈페이지
+          {/* 소장한 도서관은 '도서관 정보 보기'로 여닫고(높이 애니메이션: 디자인 시스템 .tl-fold), 소장하지 않은 곳은 늘 펼쳐 둔다. */}
+          <div class="tl-fold holdings__fold" data-open={String(!held() || infoOpen())}>
+            <div class="tl-fold__inner holdings__fold-inner">
+                <dl class="holdings__meta">
+                  <Show when={library().operatingTime}>
+                    <div>
+                      <dt>운영</dt>
+                      <dd>{library().operatingTime}</dd>
+                    </div>
+                  </Show>
+                  <Show when={library().closed}>
+                    <div>
+                      <dt>휴관</dt>
+                      <dd>{library().closed}</dd>
+                    </div>
+                  </Show>
+                  <Show when={tel()}>
+                    {(href) => (
+                      <div>
+                        <dt>전화</dt>
+                        <dd>
+                          <a href={href()}>{library().tel}</a>
+                        </dd>
+                      </div>
+                    )}
+                  </Show>
+                </dl>
+                <p class="holdings__links">
+                  <Show when={homepage()}>
+                    {(href) => (
+                      <a href={href()} target="_blank" rel="noopener noreferrer">
+                        홈페이지
+                      </a>
+                    )}
+                  </Show>
+                  <a href={maps().map} target="_blank" rel="noopener noreferrer">
+                    지도
                   </a>
-                )}
-              </Show>
-              <a href={maps().map} target="_blank" rel="noopener noreferrer">
-                지도
-              </a>
-              <Show when={maps().route}>
-                {(href) => (
-                  <a href={href()} target="_blank" rel="noopener noreferrer">
-                    길찾기
-                  </a>
-                )}
-              </Show>
-            </p>
-          </Show>
+                  <Show when={maps().route}>
+                    {(href) => (
+                      <a href={href()} target="_blank" rel="noopener noreferrer">
+                        길찾기
+                      </a>
+                    )}
+                  </Show>
+                </p>
+            </div>
+          </div>
         </div>
       </Show>
     </li>

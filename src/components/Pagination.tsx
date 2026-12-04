@@ -21,7 +21,7 @@ export function Pagination(props: Props) {
     <Show when={props.pageCount > 1}>
       <nav class="pagination" aria-label={props.label ?? '도서 목록 페이지'}>
         <button
-          class="pagination__step"
+          class="pagination__step tl-press"
           onClick={() => goToPage(props.page - 1, props.onChange)}
           disabled={props.page === 1}
         >
@@ -31,7 +31,7 @@ export function Pagination(props: Props) {
           {props.page} / {props.pageCount}
         </span>
         <button
-          class="pagination__step"
+          class="pagination__step tl-press"
           onClick={() => goToPage(props.page + 1, props.onChange)}
           disabled={props.page === props.pageCount}
         >

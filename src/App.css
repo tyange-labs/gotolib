@@ -417,40 +417,15 @@
   color: var(--tl-fg-muted);
 }
 
-/* 불러오는 중 자리 표시: 쪽수가 들어올 칸만큼 미리 차지해 도착해도 줄이 흔들리지 않는다 */
-.skeleton {
+/* 불러오는 중 자리 표시: 쪽수가 들어올 칸만큼 미리 차지해 도착해도 줄이 흔들리지 않는다.
+   shimmer·색·움직임 줄이기는 디자인 시스템 .tl-skeleton이 맡고, 여기서는 글줄 안에 놓일 크기만 준다. */
+.book-card__pages-skeleton {
   display: inline-block;
   vertical-align: middle;
-  border-radius: var(--tl-radius-sm, 4px);
-  background: linear-gradient(
-    90deg,
-    var(--tl-border) 25%,
-    var(--tl-surface) 50%,
-    var(--tl-border) 75%
-  );
-  background-size: 200% 100%;
-  animation: skeleton-shimmer 1.2s ease-in-out infinite;
-}
-
-.book-card__pages-skeleton {
   width: 3.5em;
   height: 0.9em;
   margin-left: var(--tl-space-2);
-}
-
-@keyframes skeleton-shimmer {
-  from {
-    background-position: 200% 0;
-  }
-  to {
-    background-position: -200% 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skeleton {
-    animation: none;
-  }
+  border-radius: var(--tl-radius-sm);
 }
 
 .book-card__tools {
@@ -660,6 +635,18 @@
   font-size: var(--tl-text-xs);
 }
 
+/* 도서관 정보 여닫기. 접혀 있어도 .holdings__detail의 gap 한 칸이 남지 않게, 그 gap만큼 위로 당기고 안쪽에서 다시 띄운다. */
+.holdings__fold {
+  margin-top: calc(var(--tl-space-2) * -1);
+}
+
+.holdings__fold-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tl-space-2);
+  padding-top: var(--tl-space-2);
+}
+
 .holdings__meta {
   display: flex;
   flex-direction: column;
@@ -778,9 +765,9 @@
   color: var(--tl-fg-muted);
 }
 
-/* 찜이 늘면 탭이 살짝 튕긴다 */
+/* 찜이 늘면 탭이 살짝 튕긴다(작은 요소가 통통: 디자인 시스템 bounce 스프링) */
 .seg__item--bump {
-  animation: watchlist-bump 0.45s ease;
+  animation: watchlist-bump var(--tl-spring-bounce-duration) var(--tl-spring-bounce);
 }
 
 @keyframes watchlist-bump {
@@ -1225,9 +1212,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 첫 단계: 샘플 책이 하나씩 서재에 들어온다 */
+/* 첫 단계: 샘플 책이 하나씩 서재에 들어온다. 곡선은 목록 항목용 list 스프링.
+   .tl-reveal(위치만 움직임)을 쓰지 않는다: 여기서는 책이 '없다가 생기는' 연출이라 불투명도도 함께 움직여야 하고,
+   하나씩 천천히 보여 주려고 지연도 디자인 시스템 stagger(70ms)보다 길게 일부러 둔다. */
 .book-list--enter .book-card {
-  animation: book-enter 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: book-enter var(--tl-spring-list-duration) var(--tl-spring-list) both;
 }
 
 .book-list--enter .book-card:nth-child(1) {
@@ -1561,6 +1550,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .state-menu,
   .infotip__bubble,
   .toast,
   .dialog,

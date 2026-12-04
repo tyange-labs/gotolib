@@ -1,3 +1,5 @@
+import { prefersReducedMotion as reducedMotion } from '../ux/core/motion'
+
 /**
  * 찜하기·찜 풀기 전환 애니메이션. 상태(저장소)는 애니메이션이 끝난 뒤에 바꾼다 — 그래야 요소가 사라지는
  * 모습이 보인다. 모션 줄이기 설정이거나 애니메이션을 못 쓰면 바로 끝난다.
@@ -5,9 +7,6 @@
 
 /** 애니메이션이 멈추거나(백그라운드 탭 등) 끝 이벤트를 놓쳐도 이 시간 안에는 반드시 돌아온다. */
 const SAFETY_MS = 900
-
-const reducedMotion = () =>
-  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const settled = (animations: Animation[]) =>
   Promise.race([

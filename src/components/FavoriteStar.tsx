@@ -10,7 +10,7 @@ export function FavoriteStar(props: { library: Library }) {
   return (
     <button
       type="button"
-      class="icon-button"
+      class="icon-button tl-press"
       aria-pressed={active()}
       aria-label={
         active() ? '자주 가는 도서관에서 제거' : '자주 가는 도서관에 추가'

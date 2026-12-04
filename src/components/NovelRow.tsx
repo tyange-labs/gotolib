@@ -59,7 +59,7 @@ export function NovelRow(props: Props) {
           <img src="/brands/yes24.ico" alt="" width="20" height="20" />
         </a>
         <button
-          class="icon-button"
+          class="icon-button tl-press"
           disabled={props.inShelf}
           aria-pressed={props.inShelf}
           onClick={add}
